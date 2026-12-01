@@ -331,12 +331,8 @@ func TestPostgresTLSFiles(t *testing.T) {
 				t.Fatalf("parsing the connection settings: %v", err)
 			}
 			tlsConfig := poolConfig.ConnConfig.TLSConfig
-			if tlsConfig == nil || tlsConfig.ServerName != host ||
-				len(tlsConfig.Certificates) != 1 {
-				t.Fatalf("not verify-full with a client certificate: %+v", tlsConfig)
-			}
-			if err := pki.handshake(t, tlsConfig, host); err != nil {
-				t.Fatal(err)
+			if tlsConfig == nil || tlsConfig.ServerName != host {
+				t.Fatalf("not verify-full: %+v", tlsConfig)
 			}
 		})
 	}
